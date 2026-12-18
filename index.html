@@ -1,64 +1,396 @@
 ---
 layout: default
 ---
+{% capture ext %}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>{% endcapture %}
+{% capture arrow %}<div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></div>{% endcapture %}
 
-<div class="home">
-  <!-- Hero Section -->
-  <section class="hero-section simple-hero">
-    <div class="hero-content">
-      <div class="hero-avatar">
-        <img src="{{ site.head }}" alt="{{ site.name }}" class="avatar-image">
-      </div>
-      <h1 class="hero-title">
-        <span class="hero-name">{{ site.name }}</span>
-      </h1>
-      <p class="hero-subtitle">
-        Software Engineer II at Fortanix | IIT (BHU) Graduate | AI/ML Engineer
+<!-- Intro -->
+<section class="hero" id="about">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ritu Raj Singh</h1>
+      <p class="tagline">I build software for <em>finance</em> and <em>security</em>, usually with an LLM somewhere in the loop.</p>
+      <p class="bio">
+        I studied Mathematics and Computing at IIT (BHU) Varanasi. Since then I've worked on security data at Citrix,
+        LLM evaluation at Cognition AI Labs and secure GenAI at Fortanix. Right now I'm building
+        <a href="https://s45.ai" target="_blank" rel="noopener">S45</a>, and with
+        <a href="https://cipherlenslabs.com/" target="_blank" rel="noopener">CipherLens Labs</a> I'm working on what
+        happens to today's encryption once quantum computers and AI can break it.
       </p>
-      <p class="hero-description">
-        Building secure GenAI systems, RAG pipelines, and LLM fine-tuning solutions. 
-        Passionate about Large Language Models, Retrieval-Augmented Generation, and Secure AI.
-      </p>
-      <div class="hero-social">
-        {% for social in site.social %}
-          {% if social.url and social.name != "Google+" and social.name != "Quora" %}
-          <a href="{{ social.url }}" target="_blank" rel="noopener" class="social-link" title="{{ social.name }}">
-            <i class="fa fa-{{ social.icon }}"></i>
-          </a>
-          {% endif %}
-        {% endfor %}
+      <div class="hero-links">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn" href="https://drive.google.com/file/d/1_NpnQ8799kXhQ9xjku7dX-sGrtX7EXGK/view" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn" href="https://github.com/RituRajSingh878" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ritu-raj-singh-786aa7160" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-  </section>
-
-  <div class="wrapper">
-    <!-- About Preview Section -->
-    <section id="about-preview" class="section about-preview">
-      <div class="section-header section-item">
-        <span class="section-label">About Me</span>
-        <h2 class="section-title">Who I Am</h2>
-        <p class="section-description">
-          An AI/ML Engineer specializing in Large Language Models, RAG systems, and secure GenAI deployment. 
-          Building production-grade LLM applications with a focus on evaluation, fine-tuning, and encrypted inference.
-        </p>
-      </div>
-      <div class="section-footer">
-        <a href="{{ site.baseurl }}/about/" class="btn btn-outline">
-          Read Full Story <i class="fa fa-arrow-right"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- News Banner -->
-    {% include news-banner.html %}
-
-    <!-- Recent Articles -->
-    {% include recent-articles.html %}
-
-    <!-- Discover Section -->
-    {% include page-references.html %}
-
-    <!-- GitHub Stats -->
-    {% include github-profile.html %}
+    <img class="hero-photo" src="/assets/head-cover.jpg" alt="Ritu Raj Singh" width="200" height="250">
   </div>
-</div>
+</section>
+
+<!-- Now -->
+<section class="block" id="now">
+  <div class="wrap now reveal">
+    <div>
+      <p class="label">Now</p>
+      <h2 class="section-title">Building S45</h2>
+      <p class="intro">
+        S45 is an AI-native investment bank for growth-stage Indian companies that want to go public.
+      </p>
+      <p>
+        Taking a company public still means DRHP drafts going back and forth over email, pricing models that live in
+        one analyst's spreadsheet, and a banker who moves on to the next deal the day you list. We're putting the whole
+        process on one platform, from checking whether a company can list through to investor relations afterwards.
+      </p>
+      <a class="more" href="https://s45.ai" target="_blank" rel="noopener">s45.ai {{ ext }}</a>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>S45</h3><span class="chip">AI-native investment bank</span></div>
+      <ul class="steps">
+        <li><b>Readiness</b>Check financials and governance against listing rules, and catch disclosure gaps before diligence starts.</li>
+        <li><b>DRHP</b>Draft and track the offer document in one place, with one version everyone works from.</li>
+        <li><b>Pricing and book building</b>Price the issue and run the book against a mapped base of more than 50,000 investors.</li>
+        <li><b>After listing</b>Investor relations that carry on once the shares start trading.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <p class="label">Projects</p>
+      <h2 class="section-title">What I've built</h2>
+      <p class="intro">The work I've spent the most time on recently, and some older projects from university and open source.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Projects">
+      <button class="tab" role="tab" id="tab-cipherlens" aria-controls="panel-cipherlens" aria-selected="true" data-hash="cipherlens">CipherLens Labs</button>
+      <button class="tab" role="tab" id="tab-thryyve" aria-controls="panel-thryyve" aria-selected="false" tabindex="-1" data-hash="thryyve">Thryyve AI</button>
+      <button class="tab" role="tab" id="tab-compute" aria-controls="panel-compute" aria-selected="false" tabindex="-1" data-hash="compute">Distributed compute</button>
+      <button class="tab" role="tab" id="tab-earlier" aria-controls="panel-earlier" aria-selected="false" tabindex="-1" data-hash="earlier">Earlier projects</button>
+    </div>
+
+    <!-- CipherLens Labs -->
+    <div class="panel" role="tabpanel" id="panel-cipherlens" aria-labelledby="tab-cipherlens">
+      <div class="project">
+        <aside class="project-side">
+          <h3>CipherLens Labs</h3>
+          <p class="kind">A post-quantum security lab</p>
+          <p class="side-label">What we make</p>
+          <p class="small">KeyInsight, an open-source key inventory, and hands-on help moving keys for teams that need it.</p>
+          <p class="side-label">Built with</p>
+          <div class="chips"><span class="chip">Rust</span><span class="chip">React</span><span class="chip">Postgres</span><span class="chip">AWS</span><span class="chip">Azure</span></div>
+        </aside>
+        <div class="project-body">
+          <p class="lead">Most of the encryption that protects payments, logins and APIs rests on RSA and elliptic curves. Both are going to break.</p>
+          <p>
+            Quantum computers will eventually break those algorithms outright, and AI is already making it quicker to
+            find and exploit weak cryptography. Standards bodies have published deadlines for moving off them. The
+            problem is that most organisations can't say where their keys are, what depends on each one, or what
+            would stop working if they changed it.
+          </p>
+          <p>CipherLens Labs works through that with an organisation in three steps.</p>
+
+          <ol class="stages">
+            <li><span class="step">1</span><h5>Detect</h5><p>Find every cryptographic key and certificate across your cloud accounts, using read-only calls that never touch a secret value.</p></li>
+            <li><span class="step">2</span><h5>Locate</h5><p>Map each key to the services that rely on it, show exactly how and where it would break, and which keys have to move first.</p></li>
+            <li><span class="step">3</span><h5>Remediate</h5><p>Plan the move with your team, rotate or replace keys in tested steps, and keep a record your auditors can check.</p></li>
+          </ol>
+
+          <h4>Links</h4>
+          <div class="link-cards">
+            <a class="link-card" href="https://cipherlenslabs.com/" target="_blank" rel="noopener">
+              <span><span class="t">CipherLens Labs</span><span class="d">The lab, what we're working on and how to reach us.</span><span class="u">cipherlenslabs.com</span></span>
+              {{ ext }}
+            </a>
+            <a class="link-card" href="https://cipherlenslabs.com/products/keyinsight/" target="_blank" rel="noopener">
+              <span><span class="t">KeyInsight</span><span class="d">Our first product: finds the keys in AWS and Azure that aren't post-quantum safe and what depends on them.</span><span class="u">cipherlenslabs.com/products/keyinsight</span></span>
+              {{ ext }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thryyve AI -->
+    <div class="panel" role="tabpanel" id="panel-thryyve" aria-labelledby="tab-thryyve" hidden>
+      <div class="project">
+        <aside class="project-side">
+          <h3>Thryyve AI</h3>
+          <p class="kind">An AI startup for finance</p>
+          <p class="side-label">My part</p>
+          <p class="small">I built the backend: the research agents, SmartGrid, report generation and the data layer underneath them.</p>
+          <p class="side-label">Built with</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">LangGraph</span><span class="chip">Pydantic AI</span><span class="chip">E2B</span><span class="chip">Redis</span><span class="chip">Postgres</span><span class="chip">Azure AI Search</span></div>
+        </aside>
+        <div class="project-body">
+          <p class="lead">Research, analysis and client reports for financial firms in India, where every number has to be traceable.</p>
+
+          <h4>The problem</h4>
+          <p>
+            Finance runs on numbers, and LLMs get numbers wrong with a straight face. A model is good at planning an
+            analysis but unreliable at the arithmetic, and retrieval doesn't help much when most of the data is figures
+            that won't fit in a context window anyway.
+          </p>
+
+          <h4>How we handled it</h4>
+          <p>
+            We stopped letting the model do the maths. The agent writes code, the code runs in a sandbox, and a checker
+            reviews the result before the user sees it. Coding agents got better quickly because compilers and tests tell
+            them when they're wrong. This gave our finance workflows the same kind of signal.
+          </p>
+
+          <h4>What it did</h4>
+          <ul class="features">
+            <li><b>AI Assistant</b>Research chat over the web, a private Dataroom and VCC Edge private-markets data. You pick the sources for each question.</li>
+            <li><b>SmartGrid</b>A spreadsheet where an agent fills each cell, with one row per company and one column per question.</li>
+            <li><b>Reports</b>Company profiles, sector reports and investment memos, generated as slides ready for a client.</li>
+            <li><b>Citations</b>Every figure links back to the page of the PDF or the cell of the Excel file it came from.</li>
+            <li><b>Dataroom</b>Upload your own PDFs and spreadsheets once and use them across every tool.</li>
+            <li><b>Any model</b>Works across OpenAI, Azure, AWS Bedrock and Kimi K2, with token usage tracked per user.</li>
+          </ul>
+
+          <h4>How the pieces connect</h4>
+          <div class="flow" role="img" aria-label="Sources feed the agents, which run calculations in a sandbox and check results, then produce answers, grids and reports.">
+            <div class="col">
+              <span class="col-title">Sources</span>
+              <div class="node">Web search<small>news and public filings</small></div>
+              <div class="node">Dataroom<small>your PDFs and Excel files</small></div>
+              <div class="node">VCC Edge<small>private-markets data</small></div>
+            </div>
+            {{ arrow }}
+            <div class="col core">
+              <span class="col-title">Agents</span>
+              <div class="node">Planner and research agents</div>
+              <div class="node">Code sandbox<small>calculations run as code</small></div>
+              <div class="node">Checker<small>reviews results before they ship</small></div>
+            </div>
+            {{ arrow }}
+            <div class="col">
+              <span class="col-title">Outputs</span>
+              <div class="node">Answers with citations</div>
+              <div class="node">SmartGrid sheets</div>
+              <div class="node">Reports and slides</div>
+            </div>
+          </div>
+          <p class="caption">Work carries over between tools: a grid can feed a report, and a chat answer can start a grid.</p>
+
+          <p style="margin-top:24px"><a class="more" href="/llms-finance-challenges-rag-approach">My write-up on LLMs and numbers in finance</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Distributed compute -->
+    <div class="panel" role="tabpanel" id="panel-compute" aria-labelledby="tab-compute" hidden>
+      <div class="project">
+        <aside class="project-side">
+          <h3>Distributed compute</h3>
+          <p class="kind">A compute pool made of idle Macs</p>
+          <p class="side-label">My part</p>
+          <p class="small">I designed and built all of it: the Mac agent and menu-bar app, the pool server, the client SDK, the encryption and a simulator to test the whole thing.</p>
+          <p class="side-label">Built with</p>
+          <div class="chips"><span class="chip">Rust</span><span class="chip">Swift</span><span class="chip">X25519</span><span class="chip">Postgres</span><span class="chip">Object storage</span></div>
+        </aside>
+        <div class="project-body">
+          <p class="lead">Mac owners share part of an idle machine. Someone who needs compute gets a session that keeps running even when that Mac goes away.</p>
+
+          <h4>The problem</h4>
+          <p>
+            Plenty of powerful Macs sit plugged in and idle while builds, batch jobs and browser automation wait for cloud
+            machines. Using that capacity safely is the hard part. The owner has to stay in control of their own Mac, the
+            buyer can't have a job accidentally running twice, and laptops get closed without warning.
+          </p>
+
+          <h4>How it works</h4>
+          <p>
+            Each job runs on one Mac at a time, under a lease. If that Mac pauses, gets unplugged or leaves, the job's
+            last snapshot is restored on another eligible Mac and the command starts again in the same session. The next
+            Mac can download the snapshot early, but it doesn't run anything until it holds the lease, so there's never a
+            second copy.
+          </p>
+
+          <h4>What it does</h4>
+          <ul class="features">
+            <li><b>The owner stays in charge</b>Share a slice of CPU and memory (never more than half), set hours, pause, or send a job away as soon as you touch the Mac.</li>
+            <li><b>Handoff between Macs</b>Snapshots move a session from one Mac to another, and the buyer sees one session the whole time.</li>
+            <li><b>End-to-end encryption</b>Commands, files, output and snapshots are sealed with keys the pool never receives.</li>
+            <li><b>Sandboxed jobs</b>Jobs run under a separate account that can't reach the owner's files, keychain, screen or local network.</li>
+            <li><b>A minimum bar</b>Macs that can't hold a job for ten hours, because of cores, memory, disk or battery health, aren't accepted.</li>
+            <li><b>One tool</b><code>dre</code> is the agent, the server and the customer's CLI, with a Rust SDK and CI integrations.</li>
+          </ul>
+
+          <h4>How the pieces connect</h4>
+          <div class="flow" role="img" aria-label="Buyers send encrypted work to the pool, which leases it to one Mac at a time.">
+            <div class="col">
+              <span class="col-title">Buyers</span>
+              <div class="node">Bots and robots<small>Rust SDK</small></div>
+              <div class="node">dre run<small>command line and CI</small></div>
+            </div>
+            {{ arrow }}
+            <div class="col core">
+              <span class="col-title">Pool</span>
+              <div class="node">Leases and scheduling<small>one Mac per job at a time</small></div>
+              <div class="node">Encrypted snapshots<small>chunked, in object storage</small></div>
+              <div class="node">Admin, owner and customer pages</div>
+            </div>
+            {{ arrow }}
+            <div class="col">
+              <span class="col-title">Macs</span>
+              <div class="node">Background agent<small>capped CPU and memory</small></div>
+              <div class="node">Menu-bar app<small>pause, schedule, stop</small></div>
+              <div class="node">Sandboxed job account</div>
+            </div>
+          </div>
+          <p class="caption">If a Mac leaves, its last snapshot moves to the next eligible Mac and the command restarts in the same session.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Earlier projects -->
+    <div class="panel" role="tabpanel" id="panel-earlier" aria-labelledby="tab-earlier" hidden>
+      <div class="earlier">
+        <article>
+          <span class="where">Open source · NumFOCUS</span>
+          <h3>Hypergeometric ODE solver for SymPy</h3>
+          <p>With a NumFOCUS small development grant I added a solver for hypergeometric ordinary differential equations to SymPy, with tests and docs. The next year I was a Google Summer of Code mentor for SymPy.</p>
+          <a class="more" href="https://github.com/sympy/sympy/pulls?q=is%3Apr+author%3ARituRajSingh878+is%3Aclosed" target="_blank" rel="noopener">Pull requests {{ ext }}</a>
+        </article>
+        <article>
+          <span class="where">Research · Chanakya UG Fellowship</span>
+          <h3>Battery arbitrage for homes</h3>
+          <p>A home energy manager that learns when to store power and when to use it, built with a deep Q-network and recurrent forecasts.</p>
+        </article>
+        <article>
+          <span class="where">Citrix · Data science internship</span>
+          <h3>Geofencing recommendations</h3>
+          <p>Clustered login sessions across Citrix products with K-Means and DBSCAN to rank and suggest geofences, then shipped it as a pipeline on Azure Databricks.</p>
+        </article>
+        <article>
+          <span class="where">Research · Medical imaging</span>
+          <h3>Retinal vessel segmentation</h3>
+          <p>Graded retinal blood-vessel severity with an SVM on SIFT and LLC features. I avoided deep networks on purpose so it would stay fast and easy to explain.</p>
+          <a class="more" href="https://github.com/RituRajSingh878/stream_project" target="_blank" rel="noopener">Code {{ ext }}</a>
+        </article>
+        <article>
+          <span class="where">Microsoft Code.Fun.Do</span>
+          <h3>Milan</h3>
+          <p>A web app that matches photos of missing people against reported sightings using face matching. Built with two teammates on Azure.</p>
+          <a class="more" href="https://github.com/RituRajSingh878/Milan" target="_blank" rel="noopener">Code {{ ext }}</a>
+        </article>
+        <article>
+          <span class="where">Optum Stratethon</span>
+          <h3>Health monitoring</h3>
+          <p>Takes a patient's readings, sorts them from normal to urgent, and points to the nearest hospital or pharmacy that has what they need.</p>
+          <a class="more" href="https://github.com/RituRajSingh878/optum" target="_blank" rel="noopener">Code {{ ext }}</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <p class="label">Experience</p>
+      <h2 class="section-title">Where I've worked</h2>
+    </div>
+    <ul class="roles reveal">
+      <li>
+        <div><div class="org">S45 <span class="badge">Now</span></div><div class="role">Building</div></div>
+        <div class="what"><p>An AI-native investment bank: IPO readiness, DRHP drafting, pricing and book building, and investor relations on one platform.</p></div>
+      </li>
+      <li>
+        <div><div class="org">Thryyve AI</div><div class="role">AI startup for finance</div></div>
+        <div class="what"><p>Built the agent backend for a research, analysis and reporting product used by financial firms in India, including the code-execution loop that kept the numbers right.</p></div>
+      </li>
+      <li>
+        <div><div class="org">Fortanix</div><div class="role">Software Engineer II</div></div>
+        <div class="what"><p>Secure GenAI for enterprises: RAG pipelines, LLM fine-tuning, and encrypted inference on confidential computing.</p></div>
+      </li>
+      <li>
+        <div><div class="org">Cognition AI Labs</div><div class="role">LLM Fine-Tuning and Model Evaluation Engineer</div></div>
+        <div class="what"><p>Evaluation pipelines end to end, reinforcement-based fine-tuning, and transformer architectures for agent systems.</p></div>
+      </li>
+      <li>
+        <div><div class="org">Citrix</div><div class="role">Software Engineer II, Data Engineer, intern</div></div>
+        <div class="what"><p>Built an Azure Sentinel SIEM function that handles up to 15,000 security events per invocation, plus Java and Spring APIs and data profiling on Azure Databricks. I started there as an intern on the Security and Analytics team.</p></div>
+      </li>
+      <li>
+        <div><div class="org">Research</div><div class="role">WorldQuant, ISRO project, Chanakya Fellowship</div></div>
+        <div class="what"><p>Alpha research as a WorldQuant research consultant, 3D point-cloud segmentation on an ISRO project, and reinforcement learning for home energy.</p></div>
+      </li>
+      <li>
+        <div><div class="org">IIT (BHU) Varanasi</div><div class="role">B.Tech and M.Tech, Mathematics and Computing</div></div>
+        <div class="what"><p>Integrated dual degree. Teaching assistant for a graduate course on sequences and series, and a regular at Code Jam and Hacker Cup.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Interests -->
+<section class="block" id="interests">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <p class="label">Interests</p>
+      <h2 class="section-title">What I like working on</h2>
+    </div>
+    <div class="ideas reveal">
+      <article>
+        <h3>Checking what the model says</h3>
+        <p>Coding agents have compilers and tests. Finance and most other fields have nothing like that yet. I like building those checks: run the numbers as code, verify them, then let the model write.</p>
+      </article>
+      <article>
+        <h3>Cryptography that has to change</h3>
+        <p>Post-quantum migration is a huge, quiet job that starts with a plain question: which keys do we actually have? That's where CipherLens Labs starts too.</p>
+      </article>
+      <article>
+        <h3>Systems that expect failure</h3>
+        <p>Machines leave and networks drop. I enjoy the leases, snapshots and handoffs that let work carry on anyway.</p>
+      </article>
+      <article>
+        <h3>Maths and open source</h3>
+        <p>I trained as a mathematician, got into open source through SymPy, and still like a good competitive-programming problem.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Writing -->
+<section class="block" id="writing">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <p class="label">Writing</p>
+      <h2 class="section-title">Posts and write-ups</h2>
+    </div>
+    <div class="reveal">{% include writing-list.html %}</div>
+  </div>
+</section>
+
+<!-- Updates -->
+<section class="block" id="updates">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <p class="label">Updates</p>
+      <h2 class="section-title">Milestones so far</h2>
+    </div>
+    {% include updates.html %}
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="block contact" id="contact">
+  <div class="wrap reveal">
+    <p class="label">Contact</p>
+    <h2>Email is the best way to reach me.</h2>
+    <a class="mail" href="mailto:rituraj.singh.mat17@itbhu.ac.in">rituraj.singh.mat17@itbhu.ac.in</a>
+    <div class="socials">
+      <a href="https://github.com/RituRajSingh878" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/ritu-raj-singh-786aa7160" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://twitter.com/RituRajSingh878" target="_blank" rel="noopener">X</a>
+      <a href="https://drive.google.com/file/d/1_NpnQ8799kXhQ9xjku7dX-sGrtX7EXGK/view" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</section>

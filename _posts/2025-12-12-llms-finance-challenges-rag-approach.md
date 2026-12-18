@@ -4,7 +4,7 @@ title: Tackling LLM Challenges in Finance - Building Feedback Systems for Numeri
 date: 2025-12-12
 comments: false
 keywords: LLM, Finance, RAG, AI Agents, Numerical Accuracy, Thryyve AI
-categories: AI, Finance, Machine Learning
+categories: [AI, Finance, Machine Learning]
 news: false
 ---
 

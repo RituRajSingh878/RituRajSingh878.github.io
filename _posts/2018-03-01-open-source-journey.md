@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Hurrey, first contribution!! excited to start open-source journey.
+title: First open-source contribution, and the start of my open-source journey.
 comments: false
 keywords: false
 link: false

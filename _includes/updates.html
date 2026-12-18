@@ -1,0 +1,15 @@
+{% assign updates = site.posts | where: "news", true %}
+{% assign years = updates | group_by_exp: "p", "p.date | date: '%Y'" %}
+<div class="timeline-wrap" id="timeline-wrap">
+  <div class="timeline">
+    {% for year in years %}
+    <div class="year">{{ year.name }}</div>
+    <ul>
+      {% for p in year.items %}
+      <li><span class="mon">{{ p.date | date: "%b" }}</span><span>{{ p.title }}</span></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+</div>
+<button class="show-all" type="button" data-target="timeline-wrap" aria-expanded="false">Show all updates</button>

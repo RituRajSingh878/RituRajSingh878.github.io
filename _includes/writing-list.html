@@ -1,0 +1,9 @@
+<ul class="posts">
+  {% for post in site.posts %}{% if post.news == false %}
+  {% if post.link %}
+  <li><a href="{{ post.link }}" target="_blank" rel="noopener"><span class="ttl">{{ post.title }}</span><span class="meta">{{ post.date | date: "%b %Y" }} · {% if post.link contains "medium.com" %}Medium{% elsif post.link contains "dev.to" %}DEV{% elsif post.link contains "docs.google" %}Proposal{% elsif post.link contains "github.com" %}GitHub{% else %}Link{% endif %} ↗</span></a></li>
+  {% else %}
+  <li><a href="{{ post.url | relative_url }}"><span class="ttl">{{ post.title }}</span><span class="meta">{{ post.date | date: "%b %Y" }} · Essay</span></a></li>
+  {% endif %}
+  {% endif %}{% endfor %}
+</ul>
